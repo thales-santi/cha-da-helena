@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fdf6ec;
+  --cream-deep: #f7ead4;
+  --paper: #fffdf9;
+  --rose: #e3a2a8;
+  --rose-deep: #9c3d56;
+  --rose-deep-hover: #872f46;
+  --terracotta: #c1613a;
+  --mustard: #dba431;
+  --forest: #4c7a52;
+  --denim: #4c7fa6;
+  --brown: #6b4f3d;
+  --brown-muted: #8a6b52;
+  --brown-dark: #43301f;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-paper: var(--paper);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-rose-deep-hover: var(--rose-deep-hover);
+  --color-terracotta: var(--terracotta);
+  --color-mustard: var(--mustard);
+  --color-forest: var(--forest);
+  --color-denim: var(--denim);
+  --color-brown: var(--brown);
+  --color-brown-muted: var(--brown-muted);
+  --color-brown-dark: var(--brown-dark);
+  --font-display: var(--font-comfortaa);
+  --font-sans: var(--font-nunito);
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--brown-dark);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-comfortaa), cursive;
+}
+
+/* Woven gingham/tablecloth check — used as a quiet texture, not the whole page. */
+.gingham-bg {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(156, 61, 86, 0.08) 50%, transparent 50%),
+    linear-gradient(rgba(156, 61, 86, 0.08) 50%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+/* Bunting pennants — hand-built triangles, no image assets. */
+.pennant {
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-sway {
+  animation: sway 3.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fade-in-up 0.6s ease-out both;
+}
+
+@keyframes flicker {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(1.08) rotate(-2deg);
+  }
+}
+
+.animate-flicker {
+  animation: flicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
